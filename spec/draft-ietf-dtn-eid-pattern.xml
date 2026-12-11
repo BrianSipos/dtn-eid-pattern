@@ -625,7 +625,7 @@ This document expands upon the PKIX profile of TCPCLv4 <xref target="RFC9174"/> 
         <name>New Other Name Form</name>
         <t>
 This document defines a PKIX Other Name Form identifier, <tt>id-on-bundleEIDPattern</tt> in <xref target="sec-asn1-mod"/>; this identifier can be used as the <tt>type-id</tt> in a Subject Alternative Name (SAN) entry of type <tt>otherName</tt>.
-The <tt>BundleEIDPattern</tt> value associated with the <tt>otherName</tt> type-id <tt>id-on-bundleEIDPattern</tt> <bcp14>SHALL</bcp14> be an EID Pattern text form, encoded as an <tt>UTF8String</tt>, with a scheme that is present in the IANA "Bundle Protocol URI Scheme Types" registry <xref target="IANA-BP"/>.
+The <tt>BundleEIDPattern</tt> value associated with the <tt>otherName</tt> type-id <tt>id-on-bundleEIDPattern</tt> <bcp14>SHALL</bcp14> be an <xref target="sec-pattern-top-text">EID Pattern text form</xref>, encoded as an <tt>UTF8String</tt>.
         </t>
         <aside>
           <t>
@@ -884,12 +884,13 @@ This section provides guidance to the Internet Assigned Numbers Authority (IANA)
       <section anchor="sec-iana-scheme-types">
         <name>Bundle Protocol URI Scheme Types</name>
         <t>
-This specification re-uses the "Bundle Protocol URI Scheme Types" registry within the "Bundle Protocol" registry group <xref target="IANA-BP"/> for the CBOR encoding of EID Patterns and adds an informative column "EID Pattern Reference" as in the following table.
+This specification re-uses the "Bundle Protocol URI Scheme Types" registry within the "Bundle Protocol" registry group <xref target="IANA-BP"/> for the CBOR encoding of EID Patterns and adds an informative column "EID Pattern Reference" as in <xref target="tab-iana-scheme-types"/>.
+Entries of the registry not present in <xref target="tab-iana-scheme-types"/> are not modified, and thus will have an empty "EID Pattern Reference" value.
         </t>
         <t>
 Specifications of new EID Pattern schemes <bcp14>SHALL</bcp14> define all of the required items from <xref target="sec-goals"/> to ensure that pattern behavior is consistent across different schemes.
         </t>
-        <table align="center">
+        <table anchor="tab-iana-scheme-types" align="center">
           <name>Bundle Protocol URI Scheme Types</name>
           <thead>
             <tr>
@@ -910,13 +911,13 @@ Specifications of new EID Pattern schemes <bcp14>SHALL</bcp14> define all of the
         </table>
       </section>
       <section anchor="sec-iana-pkix-on-oid">
-        <name>Object Identifier for PKIX Other Name Forms</name>
+        <name>SMI Security for PKIX Other Name Forms</name>
         <t>
 IANA has created, under the "Structure of Management Information (SMI) Numbers" registry group <xref target="IANA-SMI"/>, a registry titled "SMI Security for PKIX Other Name Forms".
-This other name forms table is updated to include a row for containing an Endpoint ID Pattern as in the following table.
+This registry is updated to include a row for containing an Endpoint ID Pattern as in <xref target="tab-iana-pkix-on-oid"/>.
         </t>
-        <table align="center">
-          <name>PKIX Other Name Forms</name>
+        <table anchor="tab-iana-pkix-on-oid" align="center">
+          <name>SMI Security for PKIX Other Name Forms</name>
           <thead>
             <tr>
               <th>Decimal</th>
