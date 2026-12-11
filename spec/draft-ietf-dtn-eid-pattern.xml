@@ -6,10 +6,10 @@
  <!ENTITY nbhy   "&#8209;">
  <!ENTITY wj     "&#8288;">
 ]>
-<rfc xmlns:xi="http://www.w3.org/2001/XInclude" category="std" consensus="true" docName="draft-ietf-dtn-eid-pattern-11" ipr="trust200902" sortRefs="false" symRefs="true" submissionType="IETF" tocInclude="true" updates="9174,dtn-bpsec-cose" version="3">
+<rfc xmlns:xi="http://www.w3.org/2001/XInclude" category="std" consensus="true" docName="draft-ietf-dtn-eid-pattern-12" ipr="trust200902" sortRefs="false" symRefs="true" submissionType="IETF" tocInclude="true" updates="9174,dtn-bpsec-cose" version="3">
   <front>
     <title abbrev="BP EID Patterns">Bundle Protocol Endpoint ID Patterns</title>
-    <seriesInfo name="Internet-Draft" value="draft-ietf-dtn-eid-pattern-11"/>
+    <seriesInfo name="Internet-Draft" value="draft-ietf-dtn-eid-pattern-12"/>
     <author fullname="Brian Sipos" initials="B." surname="Sipos">
       <organization abbrev="JHU/APL">The Johns Hopkins University Applied Physics Laboratory</organization>
       <address>
@@ -854,7 +854,7 @@ Additionally, for the IPN scheme there are numeric values that need to be handle
         <name>Expansion of Elided Any-SSP Schemes</name>
         <t>
 The requirements for the any-SSP pattern in <xref target="sec-pattern-arbscheme"/> allow an encoder (which in some cases is expected to be a human) to elide forms of specific scheme identifiers based on knowledge (or assumptions) about decoders of the pattern.
-If the knowledge or assumptions are not valid, there is the possibility that 
+If the knowledge or assumptions are not valid, there is the possibility that some of the scheme identifiers are lost in re-encodings of the pattern.
         </t>
         <t>
 For example, given the fully-identified pattern
@@ -1300,7 +1300,7 @@ which has a CBOR form of:
           </t>
           <sourcecode type="cbor">
 [
-  [2, 0, true, true],
+  [2, [0, true, true]],
   [2, [977000, true, 0]]
 ]
 </sourcecode>
